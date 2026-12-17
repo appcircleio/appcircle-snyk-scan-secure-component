@@ -33,3 +33,18 @@ Set this value to `yes` to import the snapshot of dependencies to Snyk after a s
 
 - `AC_SNYK_REPORT`: Snyk Report HTML File. Snyk report of executed tests.
 - `AC_SNYK_MONITOR_EXPLORE_LINK`: Snyk Monitor Explore Link. The link where the project result is monitored.
+
+## Running tests
+
+Unit tests are written with [bats-core](https://github.com/bats-core/bats-core) and live in `test/test_main.bats`.
+
+```bash
+# macOS
+brew install bats-core
+# or with npm
+npm install -g bats
+
+bats test/
+```
+
+The tests stub `npm`, `snyk` and `snyk-to-html` with PATH shims, so they make no network calls, run no real toolchain and only write inside a temporary directory.
